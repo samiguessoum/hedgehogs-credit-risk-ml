@@ -104,7 +104,7 @@ Mesuré sur les **1 231 bilans notés par au moins deux agences** :
 ### Évolution dans le temps (étape 4)
 - 2012-2016 concentrent l'essentiel des données ; 2010 n'a que 41 lignes.
 - Part d'IG : 69 % en 2014 → 56 % en 2016. **Énergie : 77 % → 43 %** (chute du pétrole 2014-2016) ; autres secteurs : 69 % → 57 %.
-- → La relation ratios → note n'est pas parfaitement stable : **split temporel à tester** en partie 3.
+- → La relation ratios → note n'est pas parfaitement stable : **split temporel à tester** en partie 3 → fait à l'étape 18 (D20) : dérive confirmée.
 
 ### Extension multiclasse (étape 4)
 - Regroupement en 5 niveaux : AAA–AA (602), A (2 036), BBB (2 461), BB (1 425), B et moins (1 281).
@@ -461,6 +461,18 @@ Mesuré sur les **1 231 bilans notés par au moins deux agences** :
 - **Point de méthode** : la permutation individuelle sous-estime les variables redondantes (Operating Margin ≈ 0 car ≈ EBIT Margin ; dette : 4,9 en individuel contre 8,3 en famille).
 - **Alternatives écartées** : `feature_importances_` des arbres (calculée sur le train, biaisée) ; coefficients (illisibles pour un stacking) ; SHAP / KernelSHAP (très coûteux sur un stacking de 4 modèles, bibliothèque non disponible partout) ; permutation sur le test (évitée : le test reste réservé au regard final).
 
+### D20 — Extensions : multiclasse ordinale et validation temporelle ✅ (étape 18)
+- **Multiclasse (5 niveaux)** : mêmes plis par entreprise, hyperparamètres de la tâche binaire (non re-réglés). Métriques ordinales : kappa pondéré quadratique (QWK), erreur moyenne en niveaux, part à ±1 niveau.
+  - **Retenu : gradient boosting ordinal (Frank et Hall, 4 classifieurs « niveau > k ? »)** : QWK 0,620, 88,6 % à ±1 niveau, erreur moyenne 0,67 niveau (multiclasse classique : 0,601 / 86,7 % ; rég. log. multinomiale : 0,587 / 87,1 %).
+  - Test (un seul regard) : QWK 0,583, 88,7 % à ±1 niveau, ROC-AUC IG/SG 0,818.
+  - Niveaux difficiles : AAA-AA (53 % classés A : la taille manque) et BB (coincé autour de la frontière).
+- **Temporel (dans le train, fenêtre croissante 2012 → 2015)** :
+  - dérive visible : part de SG de 31 % (2014-2015) à 44 % (2016, crise des matières premières) ; endettement médian des IG de 0,31 à 0,39 ;
+  - suivi d'entreprises connues : ROC-AUC 0,881 (> CV 0,855, persistance des entreprises ; seulement 4-10 % de bilans identiques) ;
+  - **nouveaux émetteurs : 0,764 [0,686 ; 0,836]** : baisse réelle (dérive, petit train les premières années, nouveaux émetteurs différents).
+- **Conséquences** : présenter une fourchette de niveaux ; réentraîner chaque année ; prudence sur les nouveaux émetteurs ; la CV par entreprise à années mélangées est un peu optimiste pour le futur.
+- **Alternatives écartées** : régression sur le niveau (arrondi) ; re-réglage des hyperparamètres en multiclasse (temps de calcul) ; split temporel sur tout le dataset (le test resterait mélangé à l'entraînement : on reste dans le train).
+
 ### Table « bilans » pour les analyses non supervisées (étape 3)
 - Une ligne par bilan distinct, label majoritaire (ex aequo → SG, par prudence).
 - Utilisée pour l'information mutuelle, la PCA et le clustering, que les doublons fausseraient (un bilan noté 10 fois pèserait 10 fois plus).
@@ -567,6 +579,12 @@ Mesuré sur les **1 231 bilans notés par au moins deux agences** :
 - Pourquoi l'EBITDA Margin augmente-t-elle le risque ? (à marge nette fixée : amortissements et intérêts lourds)
 - Le modèle utilise l'agence : est-ce gênant ? (effet de 8 points à ratios égaux, cohérent avec la sévérité des agences ; ajustement, pas raccourci)
 - Pourquoi le modèle a-t-il raté GameStop ? (aucune dette, rentable : la note reflète un risque d'activité absent des ratios)
+- Pourquoi un kappa pondéré quadratique ? (classes ordonnées : une erreur de 2 niveaux pèse 4 fois plus qu'une erreur d'un niveau)
+- C'est quoi l'approche de Frank et Hall ? (4 classifieurs binaires « niveau > k ? », combinés en probabilités ; utilise l'ordre)
+- Pourquoi le modèle confond-il AA et A ? (la différence tient à la taille et à la position de marché, absentes des ratios)
+- Votre modèle marche-t-il dans le futur ? (oui pour suivre des entreprises connues ; moins bien pour de nouveaux émetteurs : 0,76)
+- Pourquoi la performance est-elle meilleure sur « toutes les entreprises » que en CV ? (persistance : l'entreprise a déjà été vue les années précédentes)
+- C'est quoi la dérive temporelle ? (la relation ratios → note change : crise des matières premières 2015-2016, dette des IG en hausse)
 
 ---
 
@@ -589,3 +607,4 @@ Mesuré sur les **1 231 bilans notés par au moins deux agences** :
 - **Étape 15** — Déséquilibre et seuil : pondération vs SMOTE (implémenté à la main, train uniquement), seuil optimisé selon un coût 3:1 en CV imbriquée sur le stacking final → **rappel SG 62 % → 86 %**, coût −24 %. Sensibilité au ratio de coût. Décision D17.
 - **Étape 16** — Optimisation des hyperparamètres : recherche aléatoire sur intervalles (GB : 6 hyperparamètres, 100 tirages ; SVM : 60 tirages), graphes en coordonnées parallèles, effet de chaque hyperparamètre (Spearman), convergence, CV imbriquée. GB +0,009, SVM sans gain, malédiction du gagnant observée. Décision D18.
 - **Étape 17** — Explicabilité : importance par permutation en CV (variables et familles, 4 modèles), PDP / ICE des 6 ratios les plus importants, carte rentabilité × endettement, effet de l'agence et du secteur à ratios égaux, explications locales de 3 entreprises (SG détectée, SG ratée, fausse alerte). Décision D19.
+- **Étape 18** — Extensions : multiclasse 5 niveaux (rég. log. multinomiale, GB multiclasse, GB ordinal de Frank et Hall ; QWK, ±1 niveau ; un regard sur le test) et validation temporelle (fenêtre croissante, toutes vs nouvelles entreprises, IC bootstrap). Décision D20.
