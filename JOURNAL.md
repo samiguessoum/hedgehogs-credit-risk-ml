@@ -473,6 +473,14 @@ Mesuré sur les **1 231 bilans notés par au moins deux agences** :
 - **Conséquences** : présenter une fourchette de niveaux ; réentraîner chaque année ; prudence sur les nouveaux émetteurs ; la CV par entreprise à années mélangées est un peu optimiste pour le futur.
 - **Alternatives écartées** : régression sur le niveau (arrondi) ; re-réglage des hyperparamètres en multiclasse (temps de calcul) ; split temporel sur tout le dataset (le test resterait mélangé à l'entraînement : on reste dans le train).
 
+### D21 — Modèle final et second regard sur le test ✅ (étape 19.1)
+- **Modèle final** : stacking (rég. log. + FE, SVM, forêt aléatoire, gradient boosting réglé par recherche aléatoire) + seuil choisi selon le coût 3:1.
+- **CV imbriquée** : ROC-AUC 0,857 (contre 0,856 avec le GB réglé par grille, +0,001 sur 5 plis sur 5) : le gain du GB seul est absorbé par le stacking. Versions équivalentes ; on garde la version finale comme décidé avant le calcul (D18).
+- **Test (second et dernier regard, annoncé comme tel)** : ROC-AUC **0,818 [0,758 ; 0,871]** (partie 2 : 0,820 ; écart apparié −0,002 [−0,009 ; +0,005]). Au seuil 0,23 : **84 % des SG détectées** [77 ; 90] (61 % au seuil 0,5), précision 52 %, 56 % des lignes signalées, coût −14 %.
+- **Lecture** : la partie 3 n'améliore pas le classement (limite des 16 ratios, annoncée par les courbes d'apprentissage) ; elle améliore l'**usage** (seuil métier, explicabilité, fourchette de niveaux).
+- Aucune décision prise après ce regard : chiffres définitifs. Usages du test au total : section 15 (partie 2), section 21.1 (tâche multiclasse, autre tâche), section 22 (modèle final).
+- **Limite assumée** : hyperparamètres des bases réglés sur tout le train puis fixés dans la CV imbriquée (seul le seuil est choisi dans chaque pli) → CV légèrement optimiste (quelques millièmes), même biais pour les versions comparées ; le test n'est pas concerné. Explique en partie l'écart CV (0,857) → test (0,818).
+
 ### Table « bilans » pour les analyses non supervisées (étape 3)
 - Une ligne par bilan distinct, label majoritaire (ex aequo → SG, par prudence).
 - Utilisée pour l'information mutuelle, la PCA et le clustering, que les doublons fausseraient (un bilan noté 10 fois pèserait 10 fois plus).
@@ -585,6 +593,9 @@ Mesuré sur les **1 231 bilans notés par au moins deux agences** :
 - Votre modèle marche-t-il dans le futur ? (oui pour suivre des entreprises connues ; moins bien pour de nouveaux émetteurs : 0,76)
 - Pourquoi la performance est-elle meilleure sur « toutes les entreprises » que en CV ? (persistance : l'entreprise a déjà été vue les années précédentes)
 - C'est quoi la dérive temporelle ? (la relation ratios → note change : crise des matières premières 2015-2016, dette des IG en hausse)
+- Quelle est la performance finale de votre modèle ? (ROC-AUC 0,818 [0,76 ; 0,87] sur 126 entreprises jamais vues ; 84 % des SG détectées au seuil 0,23)
+- Combien de fois avez-vous regardé le test ? (tâche IG/SG : deux fois, partie 2 et modèle final ; plus une fois pour la tâche multiclasse ; aucune décision prise après)
+- La partie 3 a-t-elle servi à quelque chose, puisque la ROC-AUC ne bouge pas ? (oui : seuil métier, explicabilité, 5 niveaux, validation temporelle ; le plafond vient des données)
 
 ---
 
@@ -608,3 +619,4 @@ Mesuré sur les **1 231 bilans notés par au moins deux agences** :
 - **Étape 16** — Optimisation des hyperparamètres : recherche aléatoire sur intervalles (GB : 6 hyperparamètres, 100 tirages ; SVM : 60 tirages), graphes en coordonnées parallèles, effet de chaque hyperparamètre (Spearman), convergence, CV imbriquée. GB +0,009, SVM sans gain, malédiction du gagnant observée. Décision D18.
 - **Étape 17** — Explicabilité : importance par permutation en CV (variables et familles, 4 modèles), PDP / ICE des 6 ratios les plus importants, carte rentabilité × endettement, effet de l'agence et du secteur à ratios égaux, explications locales de 3 entreprises (SG détectée, SG ratée, fausse alerte). Décision D19.
 - **Étape 18** — Extensions : multiclasse 5 niveaux (rég. log. multinomiale, GB multiclasse, GB ordinal de Frank et Hall ; QWK, ±1 niveau ; un regard sur le test) et validation temporelle (fenêtre croissante, toutes vs nouvelles entreprises, IC bootstrap). Décision D20.
+- **Étape 19.1** — Modèle final (stacking avec GB réglé par recherche aléatoire + seuil coût 3:1) : CV imbriquée appariée, puis second et dernier regard sur le test avec bootstrap par entreprise. Décision D21.
