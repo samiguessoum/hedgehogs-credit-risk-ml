@@ -41,11 +41,12 @@
 - [x] Ensembles avancés (boosting, stacking…) — section 13
 - [x] Tuning sur plusieurs hyperparamètres significatifs (étape 16 : 6 pour le GB, intervalles continus)
 - [x] Graphes en coordonnées parallèles pour le tuning (étape 16, section 19)
-- [ ] Recommandé : faire critiquer le travail par un LLM
+- [x] Recommandé : faire critiquer le travail par un LLM — `rendu_final/3_critique_llm.md`
 
 **Partie 1 (EDA et exploration non supervisée) : terminée (étapes 1 à 8).**
 **Partie 2 (modèles de base et d'ensemble) : terminée (étapes 9 à 13).**
-**Partie 3 (modèles améliorés, optimisation, analyse) : en cours (étapes 14 à 19).**
+**Partie 3 (modèles améliorés, optimisation, analyse) : terminée (étapes 14 à 19).**
+**Rendu final : dossier `rendu_final/` (notebook de présentation, « ce qui n'a pas marché », critique LLM, figures).**
 
 ---
 
@@ -620,3 +621,4 @@ Mesuré sur les **1 231 bilans notés par au moins deux agences** :
 - **Étape 17** — Explicabilité : importance par permutation en CV (variables et familles, 4 modèles), PDP / ICE des 6 ratios les plus importants, carte rentabilité × endettement, effet de l'agence et du secteur à ratios égaux, explications locales de 3 entreprises (SG détectée, SG ratée, fausse alerte). Décision D19.
 - **Étape 18** — Extensions : multiclasse 5 niveaux (rég. log. multinomiale, GB multiclasse, GB ordinal de Frank et Hall ; QWK, ±1 niveau ; un regard sur le test) et validation temporelle (fenêtre croissante, toutes vs nouvelles entreprises, IC bootstrap). Décision D20.
 - **Étape 19.1** — Modèle final (stacking avec GB réglé par recherche aléatoire + seuil coût 3:1) : CV imbriquée appariée, puis second et dernier regard sur le test avec bootstrap par entreprise. Décision D21.
+- **Étape 19.2** — Dossier `rendu_final/` : notebook de présentation (version courte, mêmes chiffres que le notebook complet), notebook « ce qui n'a pas marché » (12 points, démos en code), critique par un LLM (10 remarques et nos réponses), 28 figures pour les slides, tableau de conformité aux consignes.

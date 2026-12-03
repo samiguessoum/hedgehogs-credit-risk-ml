@@ -26,6 +26,10 @@ Prédire la **qualité de crédit d'une entreprise** à partir de ses ratios fin
 - 16 ratios financiers (rentabilité, liquidité, endettement, cash-flows, efficacité) ;
 - variables catégorielles : secteur, agence de notation, code SIC.
 
+## Rendu final
+
+**Les livrables demandés sont dans le dossier [`rendu_final/`](rendu_final/)** : notebook de présentation (version courte), notebook « ce qui n'a pas marché », critique par un LLM, figures clés, et tableau de conformité aux consignes.
+
 ## Contenu du dépôt
 
 | Fichier | Description |
@@ -33,6 +37,7 @@ Prédire la **qualité de crédit d'une entreprise** à partir de ses ratios fin
 | `hedgehogs_credit_risk.ipynb` | Notebook principal (Google Colab) |
 | `corporateCreditRatingWithFinancialRatios.csv` | Dataset |
 | `JOURNAL.md` | Journal de bord : constats, décisions et leurs justifications, pistes, questions de soutenance |
+| `rendu_final/` | Livrables du rendu final (voir son README) |
 
 ## Lancer le notebook
 
@@ -50,7 +55,7 @@ git clone https://github.com/samiguessoum/hedgehogs-credit-risk-ml
 |---|---|---|
 | 1 | Analyse exploratoire et exploration non supervisée | ✅ Terminée |
 | 2 | Modèles de base et modèles d'ensemble | ✅ Terminée |
-| 3 | Modèles améliorés, optimisation des hyperparamètres et analyse | ⏳ À venir |
+| 3 | Modèles améliorés, optimisation des hyperparamètres et analyse | ✅ Terminée |
 
 ## Principaux enseignements de l'exploration
 
@@ -67,6 +72,11 @@ git clone https://github.com/samiguessoum/hedgehogs-credit-risk-ml
 - **Performance réelle sur des entreprises jamais vues** : **ROC-AUC de 0,82** (intervalle de confiance à 95 % : 0,76-0,87), 61 % des entreprises Speculative Grade détectées.
 - **Limites** : les courbes d'apprentissage montrent que ce sont les variables, et non la quantité de données, qui limitent la performance ; les erreurs se concentrent autour de la frontière BBB- / BB+.
 
-**Temps d'exécution du notebook complet** : environ 20 minutes sur Colab (2 cœurs).
+## Principaux résultats de la partie 3
+
+- **Modèle final** : stacking + seuil choisi selon le coût des erreurs. Sur 126 entreprises jamais vues : **ROC-AUC 0,818** [0,76 ; 0,87], **84 % des entreprises SG détectées**.
+- Nouvelles variables, rééquilibrage et optimisation des hyperparamètres **n'améliorent pas le classement** : la limite vient des 16 ratios. Le seuil, l'explicabilité, la fourchette de 5 niveaux de risque et la validation temporelle améliorent l'**usage** de l'outil.
+
+**Temps d'exécution du notebook complet** : environ 60 minutes sur Colab (2 cœurs) ; notebook de présentation : environ 30 minutes.
 
 Le détail de chaque choix et de ses alternatives est dans [`JOURNAL.md`](JOURNAL.md).
