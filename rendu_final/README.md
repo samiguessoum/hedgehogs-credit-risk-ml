@@ -17,7 +17,7 @@ Ce dossier rassemble **les livrables demandés**, dans une version courte et pr�
 | `../hedgehogs_credit_risk.ipynb` | Notebook **complet** (22 sections) : toutes les analyses et interprétations détaillées. | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/samiguessoum/hedgehogs-credit-risk-ml/blob/main/hedgehogs_credit_risk.ipynb) |
 | `../JOURNAL.md` | Journal de bord : constats chiffrés, décisions D1 à D21, alternatives écartées, questions probables à la soutenance. | |
 
-Les notebooks sont enregistrés **avec leurs sorties** : pas besoin de les relancer pour les lire. Pour les relancer, il suffit de les ouvrir dans Colab (rien à installer ; les données sont lues depuis ce dépôt). Durées sur Colab : environ 30 min pour le notebook de présentation, environ 5 min pour « ce qui n'a pas marché », environ 60 min pour le notebook complet.
+Les notebooks sont enregistrés **avec leurs sorties** : pas besoin de les relancer pour les lire. Dans les deux notebooks du rendu, le **code est masqué** (double-cliquer sur le titre d'une cellule pour le voir) et les cellules marquées **★** sont celles présentées à l'oral. Pour les relancer, il suffit de les ouvrir dans Colab (rien à installer ; les données sont lues depuis ce dépôt). Durées sur Colab : environ 30 min pour le notebook de présentation, environ 5 min pour « ce qui n'a pas marché », environ 60 min pour le notebook complet.
 
 ## Résultats en bref
 
@@ -37,7 +37,8 @@ Les notebooks sont enregistrés **avec leurs sorties** : pas besoin de les relan
 
 | Consigne | Où (notebook de présentation) | Détail (notebook complet) |
 |---|---|---|
-| Exploration des données et exploration non supervisée | Partie 1 (1.1 à 1.6) | Sections 0 à 10 |
+| Description du projet, source, travaux existants | En-tête | Section 0 |
+| Exploration : métadonnées, valeurs manquantes, distributions et extrêmes, cible, corrélations, PCA, anomalies, clustering | Partie 1 (1.1 à 1.7) | Sections 3 à 10 |
 | Feature engineering | 3.1 | Section 17 |
 | Validation croisée imbriquée, même nombre de plis pour tous les modèles | 2.1, 2.3, 2.4 | Sections 11.3, 12, 13 |
 | Courbes d'apprentissage | 2.6 | Section 14.2 |
