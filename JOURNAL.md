@@ -417,7 +417,7 @@ Mesuré sur les **1 231 bilans notés par au moins deux agences** :
 - SVM : score = distance à la frontière (pas de probabilité) → suffit pour ROC-AUC et PR-AUC.
 
 ### D13 — Modèles d'ensemble et précautions anti-fuite ✅ (étape 11)
-- **Random Forest** (bagging, 300 arbres ; `max_features`, `min_samples_leaf`), **gradient boosting** (`HistGradientBoostingClassifier` ; `learning_rate`, `max_iter`, `max_leaf_nodes`, `min_samples_leaf`), **stacking** (méta-modèle = régression logistique sur les scores de LR, SVM, RF, GB réglés avec leurs hyperparamètres les plus fréquents).
+- **Random Forest** (bagging, 300 arbres ; `max_features`, `min_samples_leaf`), **gradient boosting** (`HistGradientBoostingClassifier` ; `learning_rate`, `max_iter`, `max_leaf_nodes`, `min_samples_leaf`), **stacking** (méta-modèle = régression logistique sur les scores de LR, SVM, RF, GB). *Décision révisée à l'étape 12* : le réglage initial des modèles de base par « hyperparamètre le plus fréquent » créait une combinaison qu'aucun pli n'avait choisie ; chaque pli garde désormais ses propres réglages, et le modèle final est réglé par grille sur tout le train (voir « ce qui n'a pas marché », section 3).
 - **Ratios passés bruts aux arbres** : seul l'ordre compte, la mise à l'échelle n'apporte rien.
 - **Early stopping du gradient boosting désactivé** : sa validation interne est tirée par ligne → jumeaux → arrêt trop tardif. Nombre d'arbres réglé par la CV par entreprise.
 - **Stacking réécrit (`StackingParGroupe`)** : le `StackingClassifier` de scikit-learn produit ses scores hors pli en découpant par ligne → fuite. Notre version découpe **par groupe d'entreprises**.
